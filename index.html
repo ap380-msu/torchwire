@@ -12,20 +12,34 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#0E1013;--card:#171A1F;--line:#2A2E35;--text:#F5F5F4;--soft:#A8A29E;--accent:#F59E0B}
+:root{color-scheme:dark;--bg:#0E1013;--card:#171A1F;--line:#2A2E35;--line2:#3A3F47;--text:#F5F5F4;--soft:#A8A29E;--ink:#111214;--accent:#F59E0B}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 Inter,system-ui,sans-serif;min-height:100vh;-webkit-text-size-adjust:100%}
 a{color:inherit}
+button,input{font:inherit;color:inherit}
+[hidden]{display:none!important}
 :focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .wrap{max-width:960px;margin:0 auto;padding:max(16px,env(safe-area-inset-top)) 20px 48px}
 .bar{display:flex;align-items:center;gap:10px;min-height:48px;font:600 17px "Space Grotesk",sans-serif}
 .bar img{width:34px;height:34px;display:block}
 h1{font:700 44px/1.08 "Space Grotesk",sans-serif;letter-spacing:-.03em;margin:28px 0 8px}
-.lead{color:var(--soft);margin:0 0 28px;max-width:560px}
+.lead{color:var(--soft);margin:0 0 12px;max-width:560px}
+.auth{font-size:14px;color:var(--soft);margin:0 0 24px;min-height:44px}
+.auth form{max-width:360px;margin:10px 0 0}
+.auth label{display:block;font-weight:600;color:var(--text);margin-bottom:6px}
+.auth input{display:block;width:100%;font-size:16px;padding:10px 12px;border-radius:12px;border:1px solid var(--line2);background:var(--card);margin-bottom:8px}
+.auth .small{display:block}
+.small{color:var(--soft);font-size:14px;line-height:1.5;margin:8px 0 0}
+.linkbtn{background:none;border:0;padding:0;min-height:44px;color:var(--text);text-decoration:underline;text-underline-offset:3px;font:inherit;cursor:pointer}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;margin-top:4px;padding:0 22px;border-radius:24px;border:0;background:var(--text);color:var(--ink);font-weight:600;font-size:15px;cursor:pointer}
+.joinbox{margin-top:8px;padding:14px;border-radius:16px;background:var(--card);border:1px solid var(--line);max-width:400px}
+.joinbox p{margin:0 0 8px;color:var(--text)}.joinbox input{background:var(--bg)}
 .tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
 .tile{display:flex;gap:16px;align-items:center;padding:18px;border-radius:22px;background:var(--card);border:1px solid var(--line);text-decoration:none;min-height:120px}
 .tile:hover{filter:brightness(1.08)}
-.tile img{width:76px;height:76px;flex:none;border-radius:50%;object-fit:cover;display:block}
+.tile img,.tile .letter{width:76px;height:76px;flex:none;border-radius:50%;object-fit:cover;display:block}
+.tile img.square{border-radius:0}
+.tile .letter{display:flex;align-items:center;justify-content:center;background:var(--line);color:var(--accent);font:700 34px "Space Grotesk",sans-serif}
 .tile h2{font:600 21px/1.2 "Space Grotesk",sans-serif;margin:0}
 .tile p{margin:4px 0 0;color:var(--soft);font-size:14px}
 .foot{margin-top:40px;color:var(--soft);font-size:13px;text-align:center}
@@ -36,11 +50,16 @@ h1{font:700 44px/1.08 "Space Grotesk",sans-serif;letter-spacing:-.03em;margin:28
   <header class="bar"><img src="img/torch.svg" alt="">Torchwire</header>
   <h1>Our family,<br>all in one place</h1>
   <p class="lead">Recipes from the family kitchen and rocks from the lake. More pages will join these over time.</p>
-  <nav class="tiles" aria-label="Family pages">
-    <a class="tile" href="https://recipes.torchwire.org/"><img src="img/tin.jpg" alt=""><div><h2>Recipe Box</h2><p>The family's recipes and cooking notes.</p></div></a>
-    <a class="tile" href="rocks/"><img src="rocks/img/stone.svg" alt="" style="border-radius:0"><div><h2>Cool Rocks</h2><p>Petoskey stones and other Torch Lake finds.</p></div></a>
+  <div class="auth" id="auth" hidden></div>
+  <!-- The tiles come from pages.js. These links show only if the page's scripts can't run. -->
+  <nav class="tiles" id="tiles" aria-label="Family pages">
+    <a class="tile" href="https://recipes.torchwire.org/"><div><h2>Recipe Box</h2></div></a>
+    <a class="tile" href="rocks/"><div><h2>Cool Rocks</h2></div></a>
   </nav>
   <p class="foot">torchwire.org</p>
 </div>
+<script src="pages.js"></script>
+<script src="twauth.js"></script>
+<script src="home.js"></script>
 </body>
 </html>
